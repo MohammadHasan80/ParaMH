@@ -11,7 +11,7 @@
 [![Grasshopper](https://img.shields.io/badge/Grasshopper-Native%20Components-0E3B2E?style=flat-square)](https://www.grasshopper3d.com)
 [![License](https://img.shields.io/badge/license-MIT-6EE7B7?style=flat-square)](LICENSE)
 
-**[دانلود آخرین نسخه](https://github.com/MohammadHasan80/ParaMH/releases/latest)** · **[آموزش نصب](#-آموزش-نصب-و-فعالسازی)** · **[پارامترها](#-پارامترها)** · **[English](#-english)**
+**[دانلود آخرین نسخه](https://github.com/MohammadHasan80/ParaMH/releases/latest)** · **[آموزش نصب](#install)** · **[پارامترها](#params)** · **[English](#english)**
 
 </div>
 
@@ -38,7 +38,7 @@
 
 ---
 
-## آموزش نصب و فعال‌سازی
+## <a name="install"></a>آموزش نصب و فعال‌سازی
 
 برای شروع کار با پارامتریک‌ساز، فقط **سه قدم ساده** داریم:
 
@@ -89,7 +89,7 @@ RunPythonScript
 
 ---
 
-## پارامترها
+## <a name="params"></a>پارامترها
 
 | اسلایدر | بازه | پیش‌فرض | اثر |
 | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ ParaMH/
 
 <div dir="ltr" align="left">
 
-## 🇬🇧 English
+## <a name="english"></a>English
 
 **ParaMH** is a free and open-source *parametric maker* plugin for Rhino / Grasshopper. Run the installer once and it builds a complete parametric dashboard on the Grasshopper canvas — a **twisted tower generator** with a panelled facade, floor slabs and vertical mullions, driven by Persian-labelled sliders, plus live height / panel-count readouts. Everything is built **from native Grasshopper components only** (no plugins required) and stays fully editable.
 

@@ -4,18 +4,18 @@
 
 ## Contents
 
-1. [Requirements](#1-requirements)
-2. [Download the plugin](#2-download-the-plugin)
-3. [Run the installer inside Rhino](#3-run-the-installer-inside-rhino)
-4. [Open the file in Grasshopper — 3 steps](#4-open-the-file-in-grasshopper--3-steps)
-5. [Using the dashboard](#5-using-the-dashboard)
-6. [Saving, copying and sharing](#6-saving-copying-and-sharing)
-7. [Troubleshooting](#7-troubleshooting)
-8. [Uninstalling](#8-uninstalling)
+1. [Requirements](#req)
+2. [Download the plugin](#download)
+3. [Run the installer inside Rhino](#run)
+4. [Open the file in Grasshopper — 3 steps](#three-steps)
+5. [Using the dashboard](#usage)
+6. [Saving, copying and sharing](#saving)
+7. [Troubleshooting](#trouble)
+8. [Uninstalling](#uninstall)
 
 ---
 
-## 1) Requirements
+## <a name="req"></a>1) Requirements
 
 | Item | Details |
 | --- | --- |
@@ -24,7 +24,7 @@
 | Third-party plugins | **None** — ParaMH uses only native Grasshopper components |
 | Internet | Only to download the plugin itself |
 
-## 2) Download the plugin
+## <a name="download"></a>2) Download the plugin
 
 1. Go to the releases page:
    `https://github.com/MohammadHasan80/ParaMH/releases/latest`
@@ -32,7 +32,7 @@
    - `ParaMH_Installer.py` (~30 KB) — that is all you need; or
    - the full `ParaMH_v1.0.0.zip` bundle and extract it.
 
-## 3) Run the installer inside Rhino
+## <a name="run"></a>3) Run the installer inside Rhino
 
 **Method A — Drag & Drop (recommended):**
 Drag `ParaMH_Installer.py` from your downloads folder onto the Rhino window.
@@ -59,7 +59,7 @@ The script performs the following steps, logging each one to the Rhino command l
 
 A final message box “✅ ParaMH installation complete!” confirms success.
 
-## 4) Open the file in Grasshopper — 3 steps
+## <a name="three-steps"></a>4) Open the file in Grasshopper — 3 steps
 
 This is the classic workflow for parametric-maker plugins (as seen in the tutorial videos):
 
@@ -81,7 +81,7 @@ Once the Grasshopper window opens, choose **File > Open Document** (shortcut: `C
 
 Navigate to the `ParaMH` folder on your **Desktop**, select `ParaMH.gh` and click **Open**.
 
-## 5) Using the dashboard
+## <a name="usage"></a>5) Using the dashboard
 
 ### Dashboard layout
 
@@ -96,13 +96,13 @@ Navigate to the `ParaMH` folder on your **Desktop**, select `ParaMH.gh` and clic
 - The tiny sliders named `1`, `-1`, `0` and `pi/180` are **system constants** — do not modify them.
 - Outputs are visible in the Rhino viewport (Shaded or Wireframe); use a Perspective view for the best look.
 
-## 6) Saving, copying and sharing
+## <a name="saving"></a>6) Saving, copying and sharing
 
 - **Save your project:** use **File > Save Document** in Grasshopper.
 - **Multiple variants:** duplicate `ParaMH.gh` and tweak each copy.
 - **Sharing:** send the `.gh` file to colleagues — they only need Rhino/Grasshopper, no extra plugins.
 
-## 7) Troubleshooting
+## <a name="trouble"></a>7) Troubleshooting
 
 | Problem | Solution |
 | --- | --- |
@@ -112,7 +112,7 @@ Navigate to the `ParaMH` folder on your **Desktop**, select `ParaMH.gh` and clic
 | Python error on execution | Report the error text plus your Rhino version in [Issues](https://github.com/MohammadHasan80/ParaMH/issues) |
 | Nothing opens in Rhino 8 | Use the built-in `RunPythonScript` command (not the Python 3 script editor) |
 
-## 8) Uninstalling
+## <a name="uninstall"></a>8) Uninstalling
 
 ParaMH installs nothing into the OS or Rhino itself. Simply:
 
