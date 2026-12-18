@@ -30,7 +30,7 @@
    `https://github.com/MohammadHasan80/ParaMH/releases/latest`
 2. در بخش **Assets** یکی از این دو را دانلود کنید:
    - فایل `ParaMH_Installer.py` (حدود ۳۰ کیلوبایت) — کافی است؛
-   - یا بستهٔ کامل `ParaMH_v1.0.0.zip` و سپس محتوای آن را استخراج کنید.
+   - یا بستهٔ کامل `ParaMH_v1.0.1.zip` و سپس محتوای آن را استخراج کنید.
 
 ## <a name="run"></a>۳) اجرای نصب‌کننده در راینو
 

@@ -6,7 +6,7 @@
 
 **پلاگین پارامتریک‌ساز برای راینو و گرس‌هاپر · ژنراتور برج پیچشی + نمای پنلی**
 
-[![Release](https://img.shields.io/badge/version-1.0.0-6EE7B7?style=flat-square)](https://github.com/MohammadHasan80/ParaMH/releases)
+[![Release](https://img.shields.io/badge/version-1.0.1-6EE7B7?style=flat-square)](https://github.com/MohammadHasan80/ParaMH/releases)
 [![Rhino](https://img.shields.io/badge/Rhino-6%20%7C%207%20%7C%208-0E3B2E?style=flat-square)](https://www.rhino3d.com)
 [![Grasshopper](https://img.shields.io/badge/Grasshopper-Native%20Components-0E3B2E?style=flat-square)](https://www.grasshopper3d.com)
 [![License](https://img.shields.io/badge/license-MIT-6EE7B7?style=flat-square)](LICENSE)
@@ -50,7 +50,7 @@
 ### قدم ۱ — دانلود پلاگین
 
 به صفحهٔ [Releases](https://github.com/MohammadHasan80/ParaMH/releases/latest) بروید و از آخرین نسخه، فایل **`ParaMH_Installer.py`** را دانلود کنید
-(یا کل بستهٔ `ParaMH_v1.0.0.zip` را دانلود و استخراج کنید).
+(یا کل بستهٔ `ParaMH_v1.0.1.zip` را دانلود و استخراج کنید).
 
 ### قدم ۲ — اجرای نصب‌کننده در راینو
 
@@ -109,7 +109,7 @@ RunPythonScript
 ## سوالات متداول
 
 **۱) اجرا با خطا مواجه شد؛ چه کنم؟**
-پیام خطا در خط فرمان راینو می‌آید (`ParaMH :: ...`). اکثر خطاها به نسخهٔ گرس‌هاپر مربوط است؛ مطمئن شوید Rhino/Grasshopper به‌روز است و در RHINO 8 از مسیر `RunPythonScript` اجرا کنید. اگر خطا باقی ماند، متن کامل پیام را همراه با نسخهٔ راینو به‌صورت [Issue](https://github.com/MohammadHasan80/ParaMH/issues) گزارش کنید.
+پیام خطا در خط فرمان راینو می‌آید (`ParaMH :: ...`). اکثر خطاها به نسخهٔ گرس‌هاپر مربوط است؛ مطمئن شوید Rhino/Grasshopper به‌روز است و در RHINO 8 از مسیر `RunPythonScript` اجرا کنید. خطای «No module named rhinoscriptutility» مربوط به نسخهٔ ۱٫۰٫۰ بود و از نسخهٔ **۱٫۰٫۱** برطرف شده است؛ پس حتماً آخرین نسخه را دانلود کنید. اگر خطا باقی ماند، متن کامل پیام را همراه با نسخهٔ راینو به‌صورت [Issue](https://github.com/MohammadHasan80/ParaMH/issues) گزارش کنید.
 
 **۲) فایل `ParaMH.gh` کجا ذخیره می‌شود؟**
 روی دسکتاپ در پوشهٔ `ParaMH`. اگر دسکتاپ در دسترس نبود، پوشهٔ خانگی کاربر استفاده می‌شود.
