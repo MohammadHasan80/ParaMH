@@ -2,7 +2,7 @@
 """
 ================================================================================
  ParaMH  |  پارامتریک‌ساز  —  Parametric Builder for Rhino & Grasshopper
- Version  : 1.0.1
+ Version  : 1.0.2
  License  : MIT
 ================================================================================
 
@@ -50,7 +50,7 @@ from System.Drawing import PointF, RectangleF, Color  # noqa: E402
 
 # ------------------------------------------------------------------ constants
 
-VERSION = u"1.0.1"
+VERSION = u"1.0.2"
 PLUGIN_TITLE = u"ParaMH — پارامتریک‌ساز"
 GH_FILE_NAME = u"ParaMH.gh"
 
@@ -374,14 +374,26 @@ def make_component(doc, kind, proxies, nick=None, x=0.0, y=0.0):
 
 
 def make_group(doc, title, members, pad=22.0):
-    g = Grasshopper.Kernel.GH_Group()
+    """Wrap objects in a visual group. Purely cosmetic — never raises."""
+    g = None
+    try:
+        # GH_Group lives in Grasshopper.Kernel.Special (NOT Grasshopper.Kernel)
+        g = Grasshopper.Kernel.Special.GH_Group()
+    except Exception:
+        try:
+            g = Grasshopper.Kernel.GH_Group()
+        except Exception:
+            g = None
+    if g is None:
+        log(u"! گروه‌بندی «" + title + u"» پشتیبانی نشد — بدون گروه ادامه می‌دهیم")
+        return None
     try:
         g.NickName = title
     except Exception:
         pass
     for m in members:
         added = False
-        for meth in (u"AddObject", u"AddMember"):
+        for meth in (u"AddObject", u"AddMember", u"AddUserObject"):
             try:
                 getattr(g, meth)(m)
                 added = True
@@ -460,7 +472,7 @@ def build_document():
     # ---------- 1) header + instruction panels -----------------------------
     header = make_panel(
         doc,
-        u"▌▌  پارامتریک‌ساز ParaMH  —  نسخه ۱٫۰٫۱\n"
+        u"▌▌  پارامتریک‌ساز ParaMH  —  نسخه ۱٫۰٫۲\n"
         u"ژنراتور پارامتریک برج پیچشی + نمای پنلی برای راینو و گرس‌هاپر\n"
         u"سازگار با Rhino 6 / 7 / 8   ·   متن‌باز تحت لایسنس MIT",
         40, 20, w=580, h=78, bg=COL_HEADER_BG, tx=COL_HEADER_TX)

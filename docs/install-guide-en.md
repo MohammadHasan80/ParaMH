@@ -30,7 +30,7 @@
    `https://github.com/MohammadHasan80/ParaMH/releases/latest`
 2. Under **Assets**, download either:
    - `ParaMH_Installer.py` (~30 KB) — that is all you need; or
-   - the full `ParaMH_v1.0.1.zip` bundle and extract it.
+   - the full `ParaMH_v1.0.2.zip` bundle and extract it.
 
 ## <a name="run"></a>3) Run the installer inside Rhino
 

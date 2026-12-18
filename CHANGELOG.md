@@ -1,5 +1,26 @@
 # ParaMH — Changelog
 
+## v1.0.2 — 2026-12-19
+
+رفع خطای «GH_Group» در هنگام ساخت داشبورد / Fixed the GH_Group crash during dashboard build.
+
+### رفع شد / Fixed
+
+- اجرای نصب‌کننده دیگر با خطای
+  «'Grasshopper.Kernel' object has no attribute 'GH_Group'» متوقف نمی‌شود.
+  (The installer no longer stops with "'Grasshopper.Kernel' object has no
+  attribute 'GH_Group'".)
+- علت: کلاس `GH_Group` در فضای‌نام `Grasshopper.Kernel.Special` قرار دارد،
+  نه در `Grasshopper.Kernel`؛ سازندهٔ گروه اکنون با نام‌فضای صحیح و با جایگزین
+  احتیاطی فراخوانی می‌شود.
+  (Root cause: the `GH_Group` class lives in `Grasshopper.Kernel.Special`, not
+  `Grasshopper.Kernel`; the group constructor now uses the correct namespace
+  with a cautious fallback.)
+- گروه‌بندی حالا «اختیاری و امن» است: اگر در نسخه‌ای از گرس‌هاپر ساخت گروه
+  ممکن نباشد، نصب بدون گروه ادامه می‌یابد و هیچ خطایی رخ نمی‌دهد.
+  (Grouping is now optional and safe: if group creation is unavailable, the
+  install continues without groups and never aborts.)
+
 ## v1.0.1 — 2026-12-19
 
 رفع مشکل اجرا در Rhino 8 / RunPythonScript compatibility fix.
