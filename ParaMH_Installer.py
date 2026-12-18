@@ -2,7 +2,7 @@
 """
 ================================================================================
  ParaMH  |  پارامتریک‌ساز  —  Parametric Builder for Rhino & Grasshopper
- Version  : 1.0.0
+ Version  : 1.0.1
  License  : MIT
 ================================================================================
 
@@ -18,7 +18,9 @@
    ۱) دستور RunPythonScript را تایپ کنید و همین فایل را انتخاب کنید، یا
    ۲) فایل را Drag & Drop کنید روی پنجرهٔ راینو.
 
- سازگار با Rhino 6 / 7 / 8  (IronPython 2.7 — سازگار با Python 3 نیز نوشته شده)
+ سازگار با Rhino 6 / 7 / 8
+ بدون وابستگی به rhinoscript / rhinoscriptutility — روی هر دو موتور
+ IronPython 2 و Python 3 (RhinoCode) اجرا می‌شود.
 ================================================================================
 """
 
@@ -26,7 +28,12 @@ import os
 import math
 import time
 
-import rhinoscriptutility as rs
+# NOTE: عمداً هیچ importی از rhinoscript / rhinoscriptutility / scriptcontext وجود ندارد.
+# آن ماژول‌ها فقط در موتور قدیمی IronPython 2 وجود دارند؛ RunPythonScript در Rhino 8
+# ممکن است فایل را با موتور Python 3 اجرا کند و در آن صورت خطای
+# "No module named rhinoscriptutility" رخ می‌دهد.
+# این اسکریپت فقط از RhinoCommon و اسمبلی‌های Grasshopper استفاده می‌کند که
+# در هر دو موتور موجود هستند.
 import Rhino
 import clr
 
@@ -43,7 +50,7 @@ from System.Drawing import PointF, RectangleF, Color  # noqa: E402
 
 # ------------------------------------------------------------------ constants
 
-VERSION = u"1.0.0"
+VERSION = u"1.0.1"
 PLUGIN_TITLE = u"ParaMH — پارامتریک‌ساز"
 GH_FILE_NAME = u"ParaMH.gh"
 
@@ -87,6 +94,18 @@ def log(msg):
     except Exception:
         pass
     LOG_LINES.append(str(msg))
+
+
+def message_box(text):
+    """Show a message dialog (replacement for rs.MessageBox, works in both engines)."""
+    try:
+        Rhino.UI.Dialogs.ShowMessage(text, u"ParaMH")
+    except Exception:
+        try:
+            from System.Windows.Forms import MessageBox  # noqa: WPS433
+            MessageBox.Show(text, u"ParaMH")
+        except Exception:
+            Rhino.RhinoApp.WriteLine(text)
 
 
 # ------------------------------------------------------------- component layer
@@ -441,7 +460,7 @@ def build_document():
     # ---------- 1) header + instruction panels -----------------------------
     header = make_panel(
         doc,
-        u"▌▌  پارامتریک‌ساز ParaMH  —  نسخه ۱٫۰٫۰\n"
+        u"▌▌  پارامتریک‌ساز ParaMH  —  نسخه ۱٫۰٫۱\n"
         u"ژنراتور پارامتریک برج پیچشی + نمای پنلی برای راینو و گرس‌هاپر\n"
         u"سازگار با Rhino 6 / 7 / 8   ·   متن‌باز تحت لایسنس MIT",
         40, 20, w=580, h=78, bg=COL_HEADER_BG, tx=COL_HEADER_TX)
@@ -704,14 +723,14 @@ def open_in_grasshopper(doc, path):
     # fallback 1: the _GrassHopperOpen command
     if path is not None:
         try:
-            if rs.Command(u"_GrassHopperOpen \"" + path + u"\"", False):
+            if Rhino.RhinoApp.RunScript(u"_GrassHopperOpen \"" + path + u"\"", False):
                 return True
         except Exception:
             pass
 
     # fallback 2: document editor
     try:
-        rs.Command(u"_Grasshopper", False)
+        Rhino.RhinoApp.RunScript(u"_Grasshopper", False)
     except Exception:
         pass
     editor = None
@@ -768,12 +787,12 @@ def main():
                + u"۲) File > Open Document → انتخاب فایل ParaMH.gh\n"
                + u"۳) اسلایدرهای «ورودی و تنظیمات» را حرکت دهید و لذت ببرید!")
         try:
-            rs.MessageBox(msg)
+            message_box(msg)
         except Exception:
             pass
     else:
         try:
-            rs.MessageBox(u"پلاگین ساخته شد اما ذخیرهٔ فایل ناموفق بود.\n"
+            message_box(u"پلاگین ساخته شد اما ذخیرهٔ فایل ناموفق بود.\n"
                           u"در گرس‌هاپر از منوی File > Save Document استفاده کنید.")
         except Exception:
             pass
@@ -787,7 +806,7 @@ except Exception as ex:
     except Exception:
         pass
     try:
-        rs.MessageBox(u"خطا در اجرای نصب‌کنندهٔ ParaMH:\n"
+        message_box(u"خطا در اجرای نصب‌کنندهٔ ParaMH:\n"
                       + str(ex)
                       + u"\n\nلطفاً این خطا را به‌صورت Issue در مخزن گیت‌هاب گزارش دهید.")
     except Exception:
