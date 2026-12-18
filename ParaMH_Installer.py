@@ -2,16 +2,16 @@
 """
 ================================================================================
  ParaMH  |  پارامتریک‌ساز  —  Parametric Builder for Rhino & Grasshopper
- Version  : 1.0.2
+ Version  : 2.0.0
  License  : MIT
 ================================================================================
 
  این اسکریپت «نصب‌کنندهٔ» پلاگین ParaMH است.
  اجرای آن باعث می‌شود یک داشبورد پارامتریک کامل در گرس‌هاپر ساخته شود:
-   · ژنراتور برج پیچشی + نمای پنلی + دال طبقات
-   · اسلایدرهای فارسی (تعداد طبقات، پیچش، باریک‌شدگی، پنل‌ها و ...)
+   · ژنراتور دیوار موجی پارامتریک (سبک دکور چوبی لایه‌ای) + سطح Loft
+   · اسلایدرهای فارسی (لایه‌ها، عرض/ارتفاع، عمق موج، فاز، برآمدگی و ...)
    · گروه‌بندی و رنگ‌بندی سبز تیره (هم‌سبک داشبورد آموزشی)
-   · خروجی تحلیل: ارتفاع کل برج و تعداد کل پنل‌ها
+   · خروجی تحلیل: تعداد لایه‌ها و بیشترین عمق موج
    · ذخیرهٔ خودکار فایل ParaMH.gh در پوشهٔ ParaMH روی دسکتاپ
 
  روش اجرا (داخل راینو):
@@ -50,7 +50,7 @@ from System.Drawing import PointF, RectangleF, Color  # noqa: E402
 
 # ------------------------------------------------------------------ constants
 
-VERSION = u"1.0.2"
+VERSION = u"2.0.0"
 PLUGIN_TITLE = u"ParaMH — پارامتریک‌ساز"
 GH_FILE_NAME = u"ParaMH.gh"
 
@@ -66,22 +66,18 @@ COL_SLIDER = Color.FromArgb(255, 94, 234, 178)       # #5EEAB2
 
 # component registry: key -> (english name candidates, category hints)
 REGISTRY = {
-    u"sub": ((u"Subtraction",), (u"Math",)),
-    u"range": ((u"Range",), (u"Sets",)),
-    u"mul": ((u"Multiplication",), (u"Math",)),
-    u"neg": ((u"Negative",), (u"Math",)),
-    u"add": ((u"Addition",), (u"Math",)),
-    u"rect": ((u"Rectangle",), (u"Curve",)),
-    u"rot": ((u"Rotate",), (u"Transform",)),
-    u"mov": ((u"Move",), (u"Transform",)),
     u"ser": ((u"Series",), (u"Sets",)),
-    u"unitz": ((u"Unit Z",), (u"Vector",)),
+    u"range": ((u"Range",), (u"Sets",)),
+    u"part": ((u"Partition List",), (u"Sets",)),
+    u"mul": ((u"Multiplication",), (u"Math",)),
+    u"add": ((u"Addition",), (u"Math",)),
+    u"sub": ((u"Subtraction",), (u"Math",)),
+    u"div": ((u"Division",), (u"Math",)),
+    u"sin": ((u"Sine",), (u"Math",)),
+    u"dom": ((u"Construct Domain",), (u"Math",)),
+    u"pt": ((u"Construct Point",), (u"Vector",)),
+    u"interp": ((u"Interpolate",), (u"Curve",)),
     u"loft": ((u"Loft",), (u"Surface",)),
-    u"ext": ((u"Extrude",), (u"Surface",)),
-    u"div": ((u"Divide Curve",), (u"Curve",)),
-    u"shl": ((u"Shift List",), (u"Sets",)),
-    u"lin": ((u"Line",), (u"Vector", u"Curve")),
-    u"cul": ((u"Cull Index",), (u"Sets",)),
 }
 
 LOG_LINES = []
@@ -472,164 +468,148 @@ def build_document():
     # ---------- 1) header + instruction panels -----------------------------
     header = make_panel(
         doc,
-        u"▌▌  پارامتریک‌ساز ParaMH  —  نسخه ۱٫۰٫۲\n"
-        u"ژنراتور پارامتریک برج پیچشی + نمای پنلی برای راینو و گرس‌هاپر\n"
+        u"▌▌  پارامتریک‌ساز ParaMH  —  نسخه ۲٫۰٫۰\n"
+        u"ژنراتور دیوار موجی پارامتریک (سبک دکور چوبی لایه‌ای) برای راینو و گرس‌هاپر\n"
         u"سازگار با Rhino 6 / 7 / 8   ·   متن‌باز تحت لایسنس MIT",
         40, 20, w=580, h=78, bg=COL_HEADER_BG, tx=COL_HEADER_TX)
 
     guide = make_panel(
         doc,
         u"راهنمای سریع:\n"
-        u"۱) اسلایدرهای گروه «ورودی و تنظیمات» را حرکت دهید؛ برج به‌صورت زنده به‌روز می‌شود.\n"
-        u"۲) خروجی‌ها در راینو: پوسته برج (Loft) + دال طبقات (Extrude) + قوطی‌های نما.\n"
-        u"۳) ارتفاع کل و تعداد پنل‌ها در گروه «نمودار و تحلیل» دیده می‌شود.\n"
-        u"نکته: اسلایدرهای کوچک گروه «هندسه و مدل‌سازی» ثابت‌های سیستمی‌اند؛ تغییرشان ندهید.\n"
-        u"ذخیره: File > Save Document   |   حذف پلاگین: کافی است فایل را نباز کنید.",
-        40, 108, w=580, h=140)
+        u"۱) اسلایدرهای گروه «ورودی و تنظیمات» را حرکت دهید؛ دیوار موجی به‌صورت زنده به‌روز می‌شود.\n"
+        u"۲) خروجی اصلی: سطح موجی (Loft) از لایه‌های افقی — شبیه دکور چوبی پارامتریک.\n"
+        u"۳) «جابجایی فاز لایه‌ها» جریان موج را مورب می‌کند؛ «برآمدگی میانی» برجستگی وسط پنل را تنظیم می‌کند.\n"
+        u"نکته: اسلایدرهای کوچک گروه «موتور ریاضی موج» ثابت‌های سیستمی‌اند؛ تغییرشان ندهید.\n"
+        u"ذخیره: File > Save Document   |   حذف پلاگین: کافی است فایل را باز نکنید.",
+        40, 108, w=580, h=158)
 
     # ---------- 2) input sliders -------------------------------------------
-    sl_floors = make_slider(doc, u"تعداد طبقات", 4, 60, 18, integer=True,
-                            x=60, y=310)
-    sl_floor_h = make_slider(doc, u"ارتفاع هر طبقه", 3.0, 4.5, 3.4,
-                             decimals=2, x=60, y=384)
-    sl_w = make_slider(doc, u"عرض پایه (متر)", 14, 40, 22, decimals=1,
-                       x=60, y=458)
-    sl_d = make_slider(doc, u"عمق پایه (متر)", 14, 40, 22, decimals=1,
-                       x=60, y=532)
-    sl_twist = make_slider(doc, u"میزان پیچش (درجه)", -180, 180, 60,
-                           decimals=0, x=60, y=606)
-    sl_taper = make_slider(doc, u"میزان باریک‌شدگی", 0.0, 0.8, 0.25,
-                           decimals=2, x=60, y=680)
-    sl_panels = make_slider(doc, u"تعداد پنل هر طبقه", 6, 40, 14,
-                            integer=True, x=60, y=754)
-    sl_slab = make_slider(doc, u"ضخامت دال (متر)", 0.2, 1.5, 0.5,
-                          decimals=2, x=60, y=828)
+    sl_n = make_slider(doc, u"تعداد لایه‌ها", 8, 80, 40, integer=True,
+                       x=60, y=310)
+    sl_h = make_slider(doc, u"ارتفاع پنل (متر)", 0.4, 2.5, 1.8,
+                       decimals=2, x=60, y=384)
+    sl_w = make_slider(doc, u"عرض پنل (متر)", 0.4, 3.0, 1.2,
+                       decimals=2, x=60, y=458)
+    sl_a = make_slider(doc, u"عمق موج (متر)", 0.01, 0.45, 0.16,
+                       decimals=2, x=60, y=532)
+    sl_f = make_slider(doc, u"تعداد موج‌ها", 1, 12, 5, integer=True,
+                       x=60, y=606)
+    sl_s = make_slider(doc, u"جابجایی فاز لایه‌ها", -1.5, 1.5, 0.45,
+                       decimals=2, x=60, y=680)
+    sl_m = make_slider(doc, u"نقاط هر لایه", 12, 120, 60, integer=True,
+                       x=60, y=754)
+    sl_b = make_slider(doc, u"برآمدگی میانی", 0.0, 1.0, 1.0,
+                       decimals=2, x=60, y=828)
 
-    # ---------- 3) parametric logic -----------------------------------------
-    sub = make_component(doc, u"sub", proxies, x=cell(0, 0)[0], y=cell(0, 0)[1])
-    rng = make_component(doc, u"range", proxies, x=cell(1, 0)[0], y=cell(1, 0)[1])
-    mul_t = make_component(doc, u"mul", proxies, x=cell(2, 0)[0], y=cell(2, 0)[1])
-    neg = make_component(doc, u"neg", proxies, x=cell(3, 0)[0], y=cell(3, 0)[1])
-    add_s = make_component(doc, u"add", proxies, x=cell(4, 0)[0], y=cell(4, 0)[1])
-    mul_w = make_component(doc, u"mul", proxies, x=cell(5, 0)[0], y=cell(5, 0)[1])
-    mul_d = make_component(doc, u"mul", proxies, x=cell(5, 1)[0], y=cell(5, 1)[1])
-    rect = make_component(doc, u"rect", proxies, x=cell(6, 0)[0], y=cell(6, 0)[1])
+    # ---------- 3) wave math engine -----------------------------------------
+    ser = make_component(doc, u"ser", proxies, x=cell(0, 0)[0], y=cell(0, 0)[1])
+    part = make_component(doc, u"part", proxies, x=cell(1, 0)[0], y=cell(1, 0)[1])
+    mul_z = make_component(doc, u"mul", proxies, x=cell(2, 0)[0], y=cell(2, 0)[1])
+    div_t = make_component(doc, u"div", proxies, x=cell(3, 0)[0], y=cell(3, 0)[1])
+    mul_tp = make_component(doc, u"mul", proxies, x=cell(4, 0)[0], y=cell(4, 0)[1])
+    sin_env = make_component(doc, u"sin", proxies, x=cell(5, 0)[0], y=cell(5, 0)[1])
+    mul_b1 = make_component(doc, u"mul", proxies, x=cell(6, 0)[0], y=cell(6, 0)[1])
+    env = make_component(doc, u"add", proxies, x=cell(7, 0)[0], y=cell(7, 0)[1])
 
-    mul_deg = make_component(doc, u"mul", proxies, x=cell(2, 3)[0], y=cell(2, 3)[1])
-    rot = make_component(doc, u"rot", proxies, x=cell(6, 3)[0], y=cell(6, 3)[1])
-    ser = make_component(doc, u"ser", proxies, x=cell(4, 4)[0], y=cell(4, 4)[1])
-    vz1 = make_component(doc, u"unitz", proxies, x=cell(5, 4)[0], y=cell(5, 4)[1])
-    mov = make_component(doc, u"mov", proxies, x=cell(7, 3)[0], y=cell(7, 3)[1])
-    loft = make_component(doc, u"loft", proxies, x=cell(8, 3)[0], y=cell(8, 3)[1])
-    vz2 = make_component(doc, u"unitz", proxies, x=cell(7, 5)[0], y=cell(7, 5)[1])
-    ext = make_component(doc, u"ext", proxies, x=cell(8, 5)[0], y=cell(8, 5)[1])
-    div = make_component(doc, u"div", proxies, x=cell(6, 6)[0], y=cell(6, 6)[1])
-    shl = make_component(doc, u"shl", proxies, x=cell(7, 6)[0], y=cell(7, 6)[1])
-    lin = make_component(doc, u"lin", proxies, x=cell(8, 6)[0], y=cell(8, 6)[1])
-    cul = make_component(doc, u"cul", proxies, x=cell(9, 6)[0], y=cell(9, 6)[1])
+    sub1 = make_component(doc, u"sub", proxies, x=cell(0, 1)[0], y=cell(0, 1)[1])
+    div_gap = make_component(doc, u"div", proxies, x=cell(1, 1)[0], y=cell(1, 1)[1])
+    mul_phase = make_component(doc, u"mul", proxies, x=cell(2, 1)[0], y=cell(2, 1)[1])
+    sub_b = make_component(doc, u"sub", proxies, x=cell(3, 1)[0], y=cell(3, 1)[1])
+    dom = make_component(doc, u"dom", proxies, x=cell(4, 1)[0], y=cell(4, 1)[1])
+    rng = make_component(doc, u"range", proxies, x=cell(5, 1)[0], y=cell(5, 1)[1])
+    mul_2fpi = make_component(doc, u"mul", proxies, x=cell(6, 1)[0], y=cell(6, 1)[1])
+    div_kw = make_component(doc, u"div", proxies, x=cell(7, 1)[0], y=cell(7, 1)[1])
+    mul_xk = make_component(doc, u"mul", proxies, x=cell(8, 1)[0], y=cell(8, 1)[1])
+
+    arg = make_component(doc, u"add", proxies, x=cell(8, 2)[0], y=cell(8, 2)[1])
+    sin_y = make_component(doc, u"sin", proxies, x=cell(9, 2)[0], y=cell(9, 2)[1])
+    mul_y1 = make_component(doc, u"mul", proxies, x=cell(9, 3)[0], y=cell(9, 3)[1])
+    mul_y2 = make_component(doc, u"mul", proxies, x=cell(9, 4)[0], y=cell(9, 4)[1])
 
     # hidden system constants
-    c1 = make_slider(doc, u"1", 1, 1, 1, decimals=0,
-                     x=cell(0, 2)[0], y=cell(0, 2)[1])
-    c_m1 = make_slider(doc, u"-1", -1, -1, -1, decimals=0,
-                       x=cell(7, 7)[0], y=cell(7, 7)[1])
-    c_0 = make_slider(doc, u"0", 0, 0, 0, decimals=0,
-                      x=cell(9, 7)[0], y=cell(9, 7)[1])
+    c_1 = make_slider(doc, u"1", 1, 1, 1, decimals=0,
+                      x=cell(0, 2)[0], y=cell(0, 2)[1])
+    c_pi = make_slider(doc, u"pi", 0.0, 10.0, 3.14159, decimals=5,
+                       x=cell(4, 2)[0], y=cell(4, 2)[1])
+    c_2pi = make_slider(doc, u"2pi", 0.0, 10.0, 6.28318, decimals=5,
+                        x=cell(6, 2)[0], y=cell(6, 2)[1])
 
-    # rotate works with radians; try the degrees toggle first
-    degrees_mode = False
-    for attr in (u"InDegrees", u"UseDegrees", u"Degrees"):
-        try:
-            if hasattr(rot, attr):
-                setattr(rot, attr, True)
-                degrees_mode = True
-                break
-        except Exception:
-            continue
-    mul_rad = None
-    if not degrees_mode:
-        mul_rad = make_component(doc, u"mul", proxies,
-                                 x=cell(3, 3)[0], y=cell(3, 3)[1])
-        c_pi = make_slider(doc, u"pi/180", 0.0, 1.0,
-                           math.pi / 180.0, decimals=9,
-                           x=cell(3, 4)[0], y=cell(3, 4)[1])
-        connect(doc, c_pi, 0, mul_rad, (u"b", u"y"), 1)
+    # ---------- 4) geometry --------------------------------------------------
+    pt = make_component(doc, u"pt", proxies, x=cell(8, 4)[0], y=cell(8, 4)[1])
+    crv = make_component(doc, u"interp", proxies, x=cell(8, 5)[0], y=cell(8, 5)[1])
+    loft = make_component(doc, u"loft", proxies, x=cell(9, 5)[0], y=cell(9, 5)[1])
 
-    # ---------- 4) wires -----------------------------------------------------
-    connect(doc, sl_floors, 0, sub, (u"a", u"x", u"input"), 0)
-    connect(doc, c1, 0, sub, (u"b", u"y"), 1)
-    connect(doc, sub, 0, rng, (u"steps", u"n", u"s"), 1)
+    # ---------- 5) wires -----------------------------------------------------
+    connect(doc, sl_n, 0, sub1, (u"a", u"x"), 0)
+    connect(doc, c_1, 0, sub1, (u"b", u"y"), 1)
+    connect(doc, sl_h, 0, div_gap, (u"a", u"x"), 0)
+    connect(doc, sub1, 0, div_gap, (u"b", u"y"), 1)
 
-    connect(doc, sl_taper, 0, mul_t, (u"a", u"x"), 0)
-    connect(doc, rng, 0, mul_t, (u"b", u"y"), 1)
-    connect(doc, mul_t, 0, neg, (u"a", u"x", u"input"), 0)
-    connect(doc, neg, 0, add_s, (u"a", u"x"), 0)
-    connect(doc, c1, 0, add_s, (u"b", u"y"), 1)
+    connect(doc, sl_n, 0, ser, (u"count", u"c", u"n"), 2)
+    connect(doc, ser, 0, part, (u"list", u"l", u"data"), 0)
+    connect(doc, c_1, 0, part, (u"size", u"s", u"n"), 1)
 
-    connect(doc, sl_w, 0, mul_w, (u"a", u"x"), 0)
-    connect(doc, add_s, 0, mul_w, (u"b", u"y"), 1)
-    connect(doc, sl_d, 0, mul_d, (u"a", u"x"), 0)
-    connect(doc, add_s, 0, mul_d, (u"b", u"y"), 1)
-    connect(doc, mul_w, 0, rect, (u"w", u"width"), 1)
-    connect(doc, mul_d, 0, rect, (u"h", u"height", u"d"), 2)
+    connect(doc, part, 0, div_t, (u"a", u"x"), 0)
+    connect(doc, sub1, 0, div_t, (u"b", u"y"), 1)
+    connect(doc, div_t, 0, mul_tp, (u"a", u"x"), 0)
+    connect(doc, c_pi, 0, mul_tp, (u"b", u"y"), 1)
+    connect(doc, mul_tp, 0, sin_env, (u"angle", u"value", u"x", u"a"), 0)
+    connect(doc, sin_env, 0, mul_b1, (u"a", u"x"), 0)
+    connect(doc, sl_b, 0, mul_b1, (u"b", u"y"), 1)
+    connect(doc, c_1, 0, sub_b, (u"a", u"x"), 0)
+    connect(doc, sl_b, 0, sub_b, (u"b", u"y"), 1)
+    connect(doc, sub_b, 0, env, (u"a", u"x"), 0)
+    connect(doc, mul_b1, 0, env, (u"b", u"y"), 1)
 
-    connect(doc, sl_twist, 0, mul_deg, (u"a", u"x"), 0)
-    connect(doc, rng, 0, mul_deg, (u"b", u"y"), 1)
-    if degrees_mode:
-        connect(doc, mul_deg, 0, rot, (u"angle", u"a"), 1)
-    else:
-        connect(doc, mul_deg, 0, mul_rad, (u"a", u"x"), 0)
-        connect(doc, mul_rad, 0, rot, (u"angle", u"a"), 1)
-    connect(doc, rect, 0, rot, (u"geometry", u"g", u"curve", u"object"), 0)
+    connect(doc, part, 0, mul_phase, (u"a", u"x"), 0)
+    connect(doc, sl_s, 0, mul_phase, (u"b", u"y"), 1)
+    connect(doc, part, 0, mul_z, (u"a", u"x"), 0)
+    connect(doc, div_gap, 0, mul_z, (u"b", u"y"), 1)
 
-    connect(doc, sl_floor_h, 0, ser, (u"step", u"n"), 1)
-    connect(doc, sl_floors, 0, ser, (u"count", u"c"), 2)
-    connect(doc, ser, 0, vz1, (u"unit", u"factor", u"amplitude", u"s", u"f"), 0)
-    connect(doc, rot, 0, mov, (u"geometry", u"g", u"curve", u"object"), 0)
-    connect(doc, vz1, 0, mov, (u"motion", u"m", u"vector", u"v"), 1)
+    connect(doc, sl_w, 0, dom, (u"end", u"e", u"b", u"y"), 1)
+    connect(doc, dom, 0, rng, (u"domain", u"d"), 0)
+    connect(doc, sl_m, 0, rng, (u"steps", u"s", u"count", u"n"), 1)
 
-    connect(doc, mov, 0, loft, (u"curves", u"c", u"curve", u"edges", u"e"), 0)
+    connect(doc, sl_f, 0, mul_2fpi, (u"a", u"x"), 0)
+    connect(doc, c_2pi, 0, mul_2fpi, (u"b", u"y"), 1)
+    connect(doc, mul_2fpi, 0, div_kw, (u"a", u"x"), 0)
+    connect(doc, sl_w, 0, div_kw, (u"b", u"y"), 1)
+    connect(doc, rng, 0, mul_xk, (u"a", u"x"), 0)
+    connect(doc, div_kw, 0, mul_xk, (u"b", u"y"), 1)
+    connect(doc, mul_xk, 0, arg, (u"a", u"x"), 0)
+    connect(doc, mul_phase, 0, arg, (u"b", u"y"), 1)
+    connect(doc, arg, 0, sin_y, (u"angle", u"value", u"x", u"a"), 0)
+    connect(doc, sin_y, 0, mul_y1, (u"a", u"x"), 0)
+    connect(doc, env, 0, mul_y1, (u"b", u"y"), 1)
+    connect(doc, mul_y1, 0, mul_y2, (u"a", u"x"), 0)
+    connect(doc, sl_a, 0, mul_y2, (u"b", u"y"), 1)
 
-    connect(doc, sl_slab, 0, vz2, (u"unit", u"factor", u"amplitude", u"s", u"f"), 0)
-    connect(doc, mov, 0, ext, (u"surface", u"s", u"curve", u"geometry", u"shape"), 0)
-    connect(doc, vz2, 0, ext, (u"direction", u"d", u"vector", u"dist"), 1)
+    connect(doc, rng, 0, pt, (u"x",), 0)
+    connect(doc, mul_y2, 0, pt, (u"y",), 1)
+    connect(doc, mul_z, 0, pt, (u"z",), 2)
+    connect(doc, pt, 0, crv, (u"points", u"p", u"vertices", u"v"), 0)
+    connect(doc, crv, 0, loft, (u"curves", u"c", u"sections", u"profiles"), 0)
 
-    connect(doc, mov, 0, div, (u"curve", u"c", u"geometry"), 0)
-    connect(doc, sl_panels, 0, div, (u"count", u"n", u"k"), 1)
-    connect(doc, div, 0, shl, (u"list", u"l"), 0)
-    connect(doc, c_m1, 0, shl, (u"shift", u"s"), 1)
-    connect(doc, div, 0, lin, (u"a", u"x"), 0)
-    connect(doc, shl, 0, lin, (u"b", u"y"), 1)
-    connect(doc, lin, 0, cul, (u"list", u"l"), 0)
-    connect(doc, c_0, 0, cul, (u"index", u"i"), 1)
+    # ---------- 6) analysis outputs -----------------------------------------
+    pnl_layers = make_panel(doc, u"تعداد لایه‌های دیوار ←",
+                            cell(1, 8)[0], cell(1, 8)[1], w=240, h=54)
+    pnl_depth = make_panel(doc, u"بیشترین عمق موج (متر) ←",
+                           cell(1, 9)[0], cell(1, 9)[1], w=240, h=54)
+    connect(doc, sl_n, 0, pnl_layers, (u"value", u"in", u"v", u"data"), 0)
+    connect(doc, sl_a, 0, pnl_depth, (u"value", u"in", u"v", u"data"), 0)
 
-    # ---------- 5) analysis outputs -----------------------------------------
-    hgt = make_component(doc, u"mul", proxies, x=cell(0, 8)[0], y=cell(0, 8)[1])
-    cnt = make_component(doc, u"mul", proxies, x=cell(0, 9)[0], y=cell(0, 9)[1])
-    pnl_h = make_panel(doc, u"ارتفاع کل برج (متر) ←",
-                       cell(1, 8)[0], cell(1, 8)[1], w=240, h=54)
-    pnl_cnt = make_panel(doc, u"تعداد کل پنل‌های نما ←",
-                         cell(1, 9)[0], cell(1, 9)[1], w=240, h=54)
-    connect(doc, sl_floors, 0, hgt, (u"a", u"x"), 0)
-    connect(doc, sl_floor_h, 0, hgt, (u"b", u"y"), 1)
-    connect(doc, hgt, 0, pnl_h, (u"value", u"in", u"v", u"data"), 0)
-    connect(doc, sl_floors, 0, cnt, (u"a", u"x"), 0)
-    connect(doc, sl_panels, 0, cnt, (u"b", u"y"), 1)
-    connect(doc, cnt, 0, pnl_cnt, (u"value", u"in", u"v", u"data"), 0)
-
-    # ---------- 6) groups -----------------------------------------------------
+    # ---------- 7) groups -----------------------------------------------------
     make_group(doc, u"🎛  ورودی و تنظیمات",
-               [sl_floors, sl_floor_h, sl_w, sl_d, sl_twist,
-                sl_taper, sl_panels, sl_slab])
-    logic_members = [sub, rng, mul_t, neg, add_s, mul_w, mul_d, rect,
-                     mul_deg, rot, ser, vz1, mov, loft, vz2, ext,
-                     div, shl, lin, cul, c1, c_m1, c_0]
-    if mul_rad is not None:
-        logic_members.append(mul_rad)
-    make_group(doc, u"⚙  هندسه و مدل‌سازی", logic_members)
-    make_group(doc, u"📊  نمودار و تحلیل", [hgt, cnt, pnl_h, pnl_cnt])
+               [sl_n, sl_h, sl_w, sl_a, sl_f, sl_s, sl_m, sl_b])
+    make_group(doc, u"⚙  موتور ریاضی موج",
+               [ser, part, mul_z, div_t, mul_tp, sin_env, mul_b1, env,
+                sub1, div_gap, mul_phase, sub_b, dom, rng,
+                mul_2fpi, div_kw, mul_xk, arg, sin_y, mul_y1, mul_y2,
+                c_1, c_pi, c_2pi])
+    make_group(doc, u"🧱  هندسه و خروجی", [pt, crv, loft])
+    make_group(doc, u"📊  نمودار و تحلیل", [pnl_layers, pnl_depth])
 
-    # ---------- 7) solve -------------------------------------------------------
+    # ---------- 8) solve -------------------------------------------------------
     solved = False
     try:
         doc.NewSolution(True)

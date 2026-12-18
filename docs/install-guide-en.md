@@ -30,7 +30,7 @@
    `https://github.com/MohammadHasan80/ParaMH/releases/latest`
 2. Under **Assets**, download either:
    - `ParaMH_Installer.py` (~30 KB) — that is all you need; or
-   - the full `ParaMH_v1.0.2.zip` bundle and extract it.
+   - the full `ParaMH_v2.0.0.zip` bundle and extract it.
 
 ## <a name="run"></a>3) Run the installer inside Rhino
 
@@ -86,14 +86,14 @@ Navigate to the `ParaMH` folder on your **Desktop**, select `ParaMH.gh` and clic
 ### Dashboard layout
 
 - **Header + quick-guide panels** — top of the canvas.
-- **Inputs & settings group** — 8 Persian-labelled sliders (floors, floor height, base width/depth, twist, taper, panel count, slab thickness).
-- **Geometry & modeling group** — the full native component chain: `Range` to `Cull Index`.
-- **Charts & analysis group** — total building height and total facade panel count.
+- **Inputs & settings group** — 8 Persian-labelled sliders (layers, panel height/width, wave depth, wave count, phase shift, points per layer, center bulge).
+- **Wave math engine group** — the full native component chain: `Series` to `Loft`.
+- **Charts & analysis group** — layer count and maximum wave depth.
 
 ### Important notes
 
 - Any slider change updates the model **live**.
-- The tiny sliders named `1`, `-1`, `0` and `pi/180` are **system constants** — do not modify them.
+- The tiny sliders named `1`, `pi` and `2pi` are **system constants** — do not modify them.
 - Outputs are visible in the Rhino viewport (Shaded or Wireframe); use a Perspective view for the best look.
 
 ## <a name="saving"></a>6) Saving, copying and sharing

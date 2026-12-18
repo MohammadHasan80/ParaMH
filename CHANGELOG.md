@@ -1,5 +1,32 @@
 # ParaMH — Changelog
 
+## v2.0.0 — 2026-12-19
+
+ژنراتور جدید: دیوار موجی پارامتریک / New generator: parametric wave wall.
+
+### تغییر کرد / Changed
+
+- ژنراتور از «برج پیچشی» به **«دیوار موجی پارامتریک»** (سبک دکور چوبی لایه‌ای) تغییر کرد:
+  لایه‌های افقی موج‌دار روی هم سوار می‌شوند، موج‌ها مورب بین لایه‌ها جریان می‌یابند و
+  وسط پنل برجسته می‌شود؛ خروجی نهایی یک سطح Loft پیوسته است.
+  (The generator changed from a twisted tower to a **parametric wave wall** in the
+  layered wooden-decor style; the final output is one continuous Loft surface.)
+- اسلایدرهای جدید: تعداد لایه‌ها، ارتفاع پنل، عرض پنل، عمق موج، تعداد موج‌ها،
+  جابجایی فاز لایه‌ها، نقاط هر لایه و برآمدگی میانی.
+  (New sliders: layers, panel height/width, wave depth, wave count, phase shift,
+  points per layer and center bulge.)
+- داشبورد ساده‌تر و تمیزتر شد: گروه‌های رنگی «ورودی و تنظیمات»، «موتور ریاضی موج»،
+  «هندسه و خروجی» و «نمودار و تحلیل».
+  (A cleaner dashboard with four color-coded groups.)
+- منحنی هر لایه جداگانه تولید می‌شود و برای برش لیزر / CNC قابل استفاده است.
+  (Each layer curve is generated individually and can be used for laser/CNC cutting.)
+
+### حفظ شد / Kept
+
+- سازگاری کامل با هر دو موتور IronPython 2 و Python 3 (اصلاحات ۱٫۰٫۱) و
+  گروه‌بندی امن بدون خطای GH_Group (اصلاح ۱٫۰٫۲).
+  (Both-engine compatibility from 1.0.1 and the fail-safe grouping from 1.0.2.)
+
 ## v1.0.2 — 2026-12-19
 
 رفع خطای «GH_Group» در هنگام ساخت داشبورد / Fixed the GH_Group crash during dashboard build.

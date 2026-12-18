@@ -4,9 +4,9 @@
 
 # ParaMH — پارامتریک‌ساز
 
-**پلاگین پارامتریک‌ساز برای راینو و گرس‌هاپر · ژنراتور برج پیچشی + نمای پنلی**
+**پلاگین پارامتریک‌ساز برای راینو و گرس‌هاپر · ژنراتور دیوار موجی پارامتریک (دکور چوبی لایه‌ای)**
 
-[![Release](https://img.shields.io/badge/version-1.0.2-6EE7B7?style=flat-square)](https://github.com/MohammadHasan80/ParaMH/releases)
+[![Release](https://img.shields.io/badge/version-2.0.0-6EE7B7?style=flat-square)](https://github.com/MohammadHasan80/ParaMH/releases)
 [![Rhino](https://img.shields.io/badge/Rhino-6%20%7C%207%20%7C%208-0E3B2E?style=flat-square)](https://www.rhino3d.com)
 [![Grasshopper](https://img.shields.io/badge/Grasshopper-Native%20Components-0E3B2E?style=flat-square)](https://www.grasshopper3d.com)
 [![License](https://img.shields.io/badge/license-MIT-6EE7B7?style=flat-square)](LICENSE)
@@ -21,20 +21,19 @@
 
 **ParaMH (پارامتریک‌ساز)** یک پلاگین متن‌باز برای معماران و طراحان است که با یک اجرای ساده، یک **داشبورد پارامتریک کامل** داخل گرس‌هاپر می‌سازد؛ بدون نیاز به نصب هیچ افزونهٔ جانبی، بدون فایل آمادهٔ مرموز — همه‌چیز با اجزای بومی گرس‌هاپر ساخته می‌شود و کاملاً قابل ویرایش است.
 
-با حرکت دادن اسلایدرها، یک **برج پیچشی (Twisted Tower)** با نمای پنلی، دال طبقات و قوطی‌های نما به‌صورت زنده در محیط راینو به‌روز می‌شود و دو شاخص تحلیلی (ارتفاع کل و تعداد کل پنل‌ها) همیشه جلوی چشم شماست.
+از نسخهٔ **۲٫۰** ژنراتور به **دیوار موجی پارامتریک** تغییر کرد: همان طرح‌های دکور چوبی لایه‌ای که در پوسترها و دیوارکوب‌های پارامتریک می‌بینید. لایه‌های افقی موج‌دار روی هم سوار می‌شوند، موج‌ها به‌صورت مورب بین لایه‌ها جریان پیدا می‌کنند و وسط پنل برجسته می‌شود — همه با حرکت دادن اسلایدرها، به‌صورت زنده.
 
 <img src="docs/images/dashboard-preview.png" alt="پیش‌نمایش داشبورد ParaMH" width="100%"/>
 
-> تصویر بالا پیش‌نمایش داشبوردی است که نصب‌کنندهٔ ParaMH برای شما می‌سازد.
+> تصویر بالا پیش‌نمایش سبک داشبوردی است که نصب‌کنندهٔ ParaMH برای شما می‌سازد.
 
 ### چه چیزهایی می‌سازد؟
 
 | خروجی | توضیح |
 | --- | --- |
-| **پوستهٔ برج** | لوف پیوستهٔ طبقات از پایین تا بالا با پیچش و باریک‌شدگی تدریجی |
-| **دال طبقات** | پلتفرم افقی هر طبقه با ضخامت قابل تنظیم |
-| **قوطی‌های نما** | خطوط عمودی تقسیم‌کنندهٔ نما بین طبقات متوالی (سبک کف‌سازی پارامتریک) |
-| **شاخص‌های تحلیل** | ارتفاع کل برج و تعداد کل پنل‌های نما به‌صورت زنده |
+| **سطح موجی (Loft)** | لوف پیوسته از لایه‌های افقی موج‌دار — شبیه دکور چوبی پارامتریک دیوار |
+| **منحنی هر لایه** | خم موج‌دار هر لایه؛ مناسب نقشه‌بری برای برش لیزر / CNC |
+| **شاخص‌های تحلیل** | تعداد لایه‌ها و بیشترین عمق موج، به‌صورت زنده |
 
 ---
 
@@ -50,7 +49,7 @@
 ### قدم ۱ — دانلود پلاگین
 
 به صفحهٔ [Releases](https://github.com/MohammadHasan80/ParaMH/releases/latest) بروید و از آخرین نسخه، فایل **`ParaMH_Installer.py`** را دانلود کنید
-(یا کل بستهٔ `ParaMH_v1.0.2.zip` را دانلود و استخراج کنید).
+(یا کل بستهٔ `ParaMH_v2.0.0.zip` را دانلود و استخراج کنید).
 
 ### قدم ۲ — اجرای نصب‌کننده در راینو
 
@@ -83,9 +82,9 @@ RunPythonScript
 
 ### ✅ آماده‌ست!
 
-حالا اسلایدرهای گروه **«ورودی و تنظیمات»** را حرکت دهید و برج، نما و دال‌ها را زنده ببینید. اگر این پنجره را ببندید، برای دفعهٔ بعد فقط کافی است قدم‌های ۱ تا ۳ بالا را تکرار کنید.
+حالا اسلایدرهای گروه **«ورودی و تنظیمات»** را حرکت دهید و دیوار موجی را زنده ببینید. اگر این پنجره را ببندید، برای دفعهٔ بعد فقط کافی است قدم‌های ۱ تا ۳ بالا را تکرار کنید.
 
-> **نکته:** اسلایدرهای کوچکِ پایین گروه «هندسه و مدل‌سازی» (با نام‌های `1`، `-1`، `0` و `pi/180`) ثابت‌های سیستمی هستند؛ تغییرشان ندهید.
+> **نکته:** اسلایدرهای کوچکِ گروه «موتور ریاضی موج» (با نام‌های `1`، `pi` و `2pi`) ثابت‌های سیستمی هستند؛ تغییرشان ندهید.
 
 ---
 
@@ -93,23 +92,23 @@ RunPythonScript
 
 | اسلایدر | بازه | پیش‌فرض | اثر |
 | --- | --- | --- | --- |
-| تعداد طبقات | ۴ تا ۶۰ | ۱۸ | تعداد سطوح برج |
-| ارتفاع هر طبقه | ۳٫۰ تا ۴٫۵ متر | ۳٫۴ | فاصلهٔ کف تا کف طبقات |
-| عرض پایه (متر) | ۱۴ تا ۴۰ | ۲۲ | طول ضلع اول پلان پایه |
-| عمق پایه (متر) | ۱۴ تا ۴۰ | ۲۲ | طول ضلع دوم پلان پایه |
-| میزان پیچش (درجه) | −۱۸۰ تا ۱۸۰ | ۶۰ | کل پیچش برج از پایین به بالا |
-| میزان باریک‌شدگی | ۰ تا ۰٫۸ | ۰٫۲۵ | نسبت کاهش مقطع در بام |
-| تعداد پنل هر طبقه | ۶ تا ۴۰ | ۱۴ | تراکم قوطی‌های عمودی نما |
-| ضخامت دال (متر) | ۰٫۲ تا ۱٫۵ | ۰٫۵ | ضخامت دال هر طبقه |
+| تعداد لایه‌ها | ۸ تا ۸۰ | ۴۰ | تعداد لایه‌های افقی دیوار |
+| ارتفاع پنل (متر) | ۰٫۴ تا ۲٫۵ | ۱٫۸ | ارتفاع کل دیوار |
+| عرض پنل (متر) | ۰٫۴ تا ۳٫۰ | ۱٫۲ | طول افقی دیوار |
+| عمق موج (متر) | ۰٫۰۱ تا ۰٫۴۵ | ۰٫۱۶ | بیشترین برجستگی موج به سمت بیرون |
+| تعداد موج‌ها | ۱ تا ۱۲ | ۵ | چند موج کامل در عرض پنل |
+| جابجایی فاز لایه‌ها | −۱٫۵ تا ۱٫۵ | ۰٫۴۵ | جریان مورب موج بین لایه‌های بالایی/پایینی |
+| نقاط هر لایه | ۱۲ تا ۱۲۰ | ۶۰ | نرمی و دقت منحنی هر لایه |
+| برآمدگی میانی | ۰ تا ۱ | ۱ | برجستگی وسط پنل (۰ = موج یکنواخت) |
 
-**دستور ساخت داشبورد (خلاصهٔ فنی):** `Range` → `Multiplication / Negative / Addition` (پروفایل باریک‌شدگی) → `Rectangle` (پلان هر طبقه) → `Rotate` (پیچش) → `Move` (انباشت) → `Loft` (پوسته) + `Extrude` (دال) + `Divide Curve / Shift List / Line` (قوطی‌های نما).
+**دستور ساخت داشبورد (خلاصهٔ فنی):** `Series` (شمارش لایه‌ها) → `Partition List / Division / Multiplication / Sine` (موتور موج + پوش برآمدگی) → `Construct Domain / Range` (نمونه‌برداری عرض پنل) → `Addition / Sine` (پروفایل موج هر نقطه) → `Construct Point` (مختصات نقاط) → `Interpolate` (منحنی هر لایه) → `Loft` (سطح موجی نهایی).
 
 ---
 
 ## سوالات متداول
 
 **۱) اجرا با خطا مواجه شد؛ چه کنم؟**
-پیام خطا در خط فرمان راینو می‌آید (`ParaMH :: ...`). اکثر خطاها به نسخهٔ گرس‌هاپر مربوط است؛ مطمئن شوید Rhino/Grasshopper به‌روز است و در RHINO 8 از مسیر `RunPythonScript` اجرا کنید. خطای «No module named rhinoscriptutility» مربوط به نسخهٔ ۱٫۰٫۰ بود و از نسخهٔ **۱٫۰٫۱** برطرف شده است؛ پس حتماً آخرین نسخه را دانلود کنید. اگر خطا باقی ماند، متن کامل پیام را همراه با نسخهٔ راینو به‌صورت [Issue](https://github.com/MohammadHasan80/ParaMH/issues) گزارش کنید.
+پیام خطا در خط فرمان راینو می‌آید (`ParaMH :: ...`). مطمئن شوید Rhino/Grasshopper به‌روز است و در RHINO 8 از مسیر `RunPythonScript` اجرا کنید. خطای «No module named rhinoscriptutility» مربوط به نسخهٔ ۱٫۰٫۰ (از ۱٫۰٫۱ برطرف شد) و خطای «GH_Group» مربوط به نسخهٔ ۱٫۰٫۱ و ۱٫۰٫۲ نیستند — آخرین نسخه همیشه همهٔ اصلاحات را دارد. اگر خطا باقی ماند، متن کامل پیام را همراه با نسخهٔ راینو به‌صورت [Issue](https://github.com/MohammadHasan80/ParaMH/issues) گزارش کنید.
 
 **۲) فایل `ParaMH.gh` کجا ذخیره می‌شود؟**
 روی دسکتاپ در پوشهٔ `ParaMH`. اگر دسکتاپ در دسترس نبود، پوشهٔ خانگی کاربر استفاده می‌شود.
@@ -150,7 +149,7 @@ ParaMH/
 
 ## <a name="english"></a>English
 
-**ParaMH** is a free and open-source *parametric maker* plugin for Rhino / Grasshopper. Run the installer once and it builds a complete parametric dashboard on the Grasshopper canvas — a **twisted tower generator** with a panelled facade, floor slabs and vertical mullions, driven by Persian-labelled sliders, plus live height / panel-count readouts. Everything is built **from native Grasshopper components only** (no plugins required) and stays fully editable.
+**ParaMH** is a free and open-source *parametric maker* plugin for Rhino / Grasshopper. Run the installer once and it builds a complete parametric dashboard on the Grasshopper canvas — a **parametric wave-wall generator** (layered wooden-decor style): horizontal wavy layers stack into a flowing relief surface, driven by Persian-labelled sliders, plus live readouts. Everything is built **from native Grasshopper components only** (no plugins required) and stays fully editable.
 
 ### Installation (3 simple steps)
 
@@ -166,22 +165,22 @@ Rhino 6 / 7 / 8 (Windows or macOS). No third-party plugins needed.
 
 | Slider | Range | Default | Effect |
 | --- | --- | --- | --- |
-| Floors | 4–60 | 18 | Number of levels |
-| Floor height | 3.0–4.5 m | 3.4 | Floor-to-floor height |
-| Base width | 14–40 m | 22 | First footprint side |
-| Base depth | 14–40 m | 22 | Second footprint side |
-| Twist (degrees) | −180–180 | 60 | Total twist from base to top |
-| Taper | 0–0.8 | 0.25 | Cross-section reduction at roof |
-| Panels per floor | 6–40 | 14 | Vertical mullion density |
-| Slab thickness | 0.2–1.5 m | 0.5 | Per-floor slab depth |
+| Layers | 8–80 | 40 | Number of horizontal layers |
+| Panel height | 0.4–2.5 m | 1.8 | Total wall height |
+| Panel width | 0.4–3.0 m | 1.2 | Horizontal wall length |
+| Wave depth | 0.01–0.45 m | 0.16 | Maximum wave relief towards the room |
+| Wave count | 1–12 | 5 | Full waves across the panel width |
+| Phase shift | −1.5–1.5 | 0.45 | Diagonal flow of the wave across layers |
+| Points per layer | 12–120 | 60 | Smoothness/resolution of each layer curve |
+| Center bulge | 0–1 | 1 | Bulge of the panel middle (0 = uniform waves) |
 
 ### Recipe (technical summary)
 
-`Range` → `Multiplication / Negative / Addition` (taper profile) → `Rectangle` (per-floor plan) → `Rotate` (twist) → `Move` (stack) → `Loft` (shell) + `Extrude` (slabs) + `Divide Curve / Shift List / Line` (mullions).
+`Series` (layer count) → `Partition List / Division / Multiplication / Sine` (wave engine + bulge envelope) → `Construct Domain / Range` (width sampling) → `Addition / Sine` (per-point wave profile) → `Construct Point` (point coordinates) → `Interpolate` (per-layer curve) → `Loft` (final wave surface).
 
 ### Notes
 
-- The small sliders named `1`, `-1`, `0`, `pi/180` inside the modeling group are **system constants** — do not touch them.
+- The tiny sliders named `1`, `pi` and `2pi` inside the wave-engine group are **system constants** — do not touch them.
 - If the auto-open step fails on your setup, the manual `File > Open Document` flow always works.
 - Please report bugs with your Rhino version via [Issues](https://github.com/MohammadHasan80/ParaMH/issues).
 
